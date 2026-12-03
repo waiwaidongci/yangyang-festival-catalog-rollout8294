@@ -1,0 +1,42 @@
+{
+  "key": "main",
+  "candidates": [
+    {
+      "id": "guide-classic",
+      "title": "Morning classic guide",
+      "facets": {
+        "catalog_version": 7,
+        "variant": 0,
+        "accessible": 1,
+        "queue_minutes": 12
+      },
+      "begin": 100,
+      "end": 5000
+    },
+    {
+      "id": "guide-trial",
+      "title": "Morning trial guide",
+      "facets": {
+        "catalog_version": 8,
+        "variant": 1,
+        "accessible": 1,
+        "queue_minutes": 8
+      },
+      "begin": 100,
+      "end": 5000
+    },
+    {
+      "id": "guide-stairs",
+      "title": "Morning upper annex",
+      "facets": {
+        "catalog_version": 5,
+        "variant": 1,
+        "accessible": 0,
+        "queue_minutes": 2
+      },
+      "begin": 100,
+      "end": 5000
+    }
+  ],
+  "aliases": {}
+}

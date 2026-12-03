@@ -1,0 +1,5 @@
+[project]
+name = "yangyang-festival-catalog-rollout"
+version = "1.0.0"
+requires-python = "==3.11.2"
+dependencies = []

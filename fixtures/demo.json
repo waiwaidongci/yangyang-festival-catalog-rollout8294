@@ -1,0 +1,292 @@
+[
+  {
+    "action": "stage-catalog",
+    "data": {
+      "key": "main",
+      "candidates": [
+        {
+          "id": "guide-classic",
+          "title": "Morning classic guide",
+          "facets": {
+            "catalog_version": 7,
+            "variant": 0,
+            "accessible": 1,
+            "queue_minutes": 12
+          },
+          "begin": 100,
+          "end": 5000
+        },
+        {
+          "id": "guide-trial",
+          "title": "Morning trial guide",
+          "facets": {
+            "catalog_version": 8,
+            "variant": 1,
+            "accessible": 1,
+            "queue_minutes": 8
+          },
+          "begin": 100,
+          "end": 5000
+        },
+        {
+          "id": "guide-stairs",
+          "title": "Morning upper annex",
+          "facets": {
+            "catalog_version": 5,
+            "variant": 1,
+            "accessible": 0,
+            "queue_minutes": 2
+          },
+          "begin": 100,
+          "end": 5000
+        }
+      ],
+      "aliases": {}
+    },
+    "expect": {
+      "revision": 1,
+      "created": true
+    }
+  },
+  {
+    "action": "stage-policy",
+    "data": {
+      "key": "main",
+      "policy": {
+        "challenger_pct": 100,
+        "health_floor": 2,
+        "trip_errors": 2,
+        "lookback": 120,
+        "readmit_good": 2,
+        "max_queue": 60,
+        "exclusive_track": "festival-guide"
+      }
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-catalog",
+    "data": {
+      "key": "main",
+      "revision": 1,
+      "generation": 0,
+      "reason": "operator release"
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "publish-policy",
+    "data": {
+      "key": "main",
+      "revision": 1,
+      "generation": 0,
+      "reason": "operator release"
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "stage-catalog",
+    "data": {
+      "key": "main",
+      "candidates": [
+        {
+          "id": "guide-classic",
+          "title": "Morning classic guide",
+          "facets": {
+            "catalog_version": 7,
+            "variant": 0,
+            "accessible": 1,
+            "queue_minutes": 12
+          },
+          "begin": 100,
+          "end": 5000
+        },
+        {
+          "id": "guide-trial",
+          "title": "Morning trial guide",
+          "facets": {
+            "catalog_version": 8,
+            "variant": 1,
+            "accessible": 1,
+            "queue_minutes": 8
+          },
+          "begin": 100,
+          "end": 5000
+        },
+        {
+          "id": "guide-stairs",
+          "title": "Morning upper annex",
+          "facets": {
+            "catalog_version": 5,
+            "variant": 1,
+            "accessible": 0,
+            "queue_minutes": 2
+          },
+          "begin": 100,
+          "end": 5000
+        }
+      ],
+      "aliases": {}
+    },
+    "expect": {
+      "revision": 1,
+      "created": false
+    }
+  },
+  {
+    "action": "publish-policy",
+    "data": {
+      "key": "main",
+      "revision": 1,
+      "generation": 0,
+      "reason": "operator release"
+    },
+    "error": 409
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "bad-rev",
+      "subject": "guide-trial",
+      "kind": "guide-health",
+      "time": 100,
+      "value": 1,
+      "details": {
+        "key": "main",
+        "version": 7
+      }
+    },
+    "error": 409
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "health-a",
+      "subject": "guide-trial",
+      "kind": "guide-health",
+      "time": 119,
+      "value": 1,
+      "details": {
+        "key": "main",
+        "version": 8
+      }
+    },
+    "expect": {
+      "inserted": true
+    }
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "health-b",
+      "subject": "guide-trial",
+      "kind": "guide-health",
+      "time": 120,
+      "value": 1,
+      "details": {
+        "key": "main",
+        "version": 8
+      }
+    },
+    "expect": {
+      "inserted": true
+    }
+  },
+  {
+    "action": "route-guide",
+    "data": {
+      "key": "main",
+      "decision": "entrant-1",
+      "time": 125,
+      "visitor": "patron-a",
+      "accessible": true
+    },
+    "expect": {
+      "route": "guide-trial",
+      "reason": "challenger"
+    }
+  },
+  {
+    "action": "route-guide",
+    "data": {
+      "key": "main",
+      "decision": "other-track",
+      "time": 125,
+      "visitor": "patron-a",
+      "accessible": true,
+      "active_track": "ticket-payment"
+    },
+    "expect": {
+      "reason": "exclusive"
+    }
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "health-c",
+      "subject": "guide-trial",
+      "kind": "guide-health",
+      "time": 126,
+      "value": 0,
+      "details": {
+        "key": "main",
+        "version": 8
+      }
+    }
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "health-d",
+      "subject": "guide-trial",
+      "kind": "guide-health",
+      "time": 127,
+      "value": 0,
+      "details": {
+        "key": "main",
+        "version": 8
+      }
+    }
+  },
+  {
+    "action": "route-guide",
+    "data": {
+      "key": "main",
+      "decision": "entrant-2",
+      "time": 129,
+      "visitor": "patron-a",
+      "accessible": true
+    },
+    "expect": {
+      "route": "guide-classic",
+      "circuit": "open"
+    }
+  },
+  {
+    "action": "read-guide-queue",
+    "data": {
+      "decision": "entrant-1",
+      "visitor": "patron-a",
+      "time": 129
+    },
+    "expect": {
+      "route": "guide-trial",
+      "expired": false
+    }
+  },
+  {
+    "action": "read-guide-queue",
+    "data": {
+      "decision": "entrant-1",
+      "visitor": "patron-b",
+      "time": 129
+    },
+    "error": 404
+  }
+]

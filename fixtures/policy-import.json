@@ -1,0 +1,12 @@
+{
+  "key": "main",
+  "policy": {
+    "challenger_pct": 100,
+    "health_floor": 2,
+    "trip_errors": 2,
+    "lookback": 120,
+    "readmit_good": 2,
+    "max_queue": 60,
+    "exclusive_track": "festival-guide"
+  }
+}
