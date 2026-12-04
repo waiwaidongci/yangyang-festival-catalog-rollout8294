@@ -15,6 +15,8 @@ python3 -m service --db state/demo.sqlite3 serve
 
 使用 Python 3.11.2。CLI、HTTP 服务和测试仅依赖标准库。已有 pytest 的环境可直接执行 `pytest -q`。
 
+试验入场率加权比较与新版加量/撤回子系统见 [docs/TRIAL.md](docs/TRIAL.md)，可运行 `python3 -m service --db state/trial.sqlite3 demo --scenario fixtures/trial-demo.json` 查看完整步骤。
+
 ## 容器
 
 ```sh

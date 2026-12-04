@@ -1,0 +1,118 @@
+[
+  {
+    "action": "start-trial",
+    "data": {
+      "key": "trial-demo",
+      "time": 2000000,
+      "new_pct": 50,
+      "boost_pct": 80,
+      "queue_minutes": 10,
+      "track": "festival-guide-trial"
+    },
+    "expect": {"created": true, "key": "trial-demo"}
+  },
+  {
+    "action": "issue-trial-number",
+    "data": {
+      "key": "trial-demo",
+      "number": "td-N1",
+      "batch": "td-B1",
+      "time": 2000000,
+      "queue_minutes": 10,
+      "arm": "new",
+      "probability": 0.25,
+      "visitor": "patron-a"
+    },
+    "expect": {"inserted": true, "is_first": true, "first_number": "td-N1",
+               "arm": "new", "cohort": true, "weight": 4.0}
+  },
+  {
+    "action": "issue-trial-number",
+    "data": {"key": "trial-demo", "number": "td-N2", "batch": "td-B1",
+             "time": 2000001, "queue_minutes": 10, "arm": "new", "probability": 0.5},
+    "expect": {"inserted": true, "arm": "new", "weight": 2.0}
+  },
+  {
+    "action": "issue-trial-number",
+    "data": {"key": "trial-demo", "number": "td-C1", "batch": "td-B1",
+             "time": 2000002, "queue_minutes": 10, "arm": "control", "probability": 0.5},
+    "expect": {"inserted": true, "arm": "control", "cohort": true, "weight": 2.0}
+  },
+  {
+    "action": "issue-trial-number",
+    "data": {"key": "trial-demo", "number": "td-C2", "batch": "td-B1",
+             "time": 2000003, "queue_minutes": 10, "arm": "control", "probability": 0.25},
+    "expect": {"inserted": true, "first_number": "td-N1", "arm": "control", "weight": 4.0}
+  },
+  {
+    "action": "evaluate-trial",
+    "data": {"key": "trial-demo", "time": 2000300},
+    "expect": {"status": "pending", "decision": "pending", "ready": false}
+  },
+  {
+    "action": "record-gate",
+    "data": {"event": "g-td-n1", "number": "td-N1", "time": 2000050,
+             "terminal": "gate-1"},
+    "expect": {"inserted": true, "entered": true, "number": "td-N1"}
+  },
+  {
+    "action": "record-gate",
+    "data": {"event": "g-td-n2", "number": "td-N2", "time": 2000051},
+    "expect": {"inserted": true, "number": "td-N2"}
+  },
+  {
+    "action": "record-gate",
+    "data": {"event": "g-td-c2", "number": "td-C2", "time": 2000052},
+    "expect": {"inserted": true, "number": "td-C2"}
+  },
+  {
+    "action": "evaluate-trial",
+    "data": {"key": "trial-demo", "time": 2000700, "evaluation": "td-eval-1"},
+    "expect": {"status": "ready", "decision": "increase", "ready": true, "granted": true}
+  },
+  {
+    "action": "issue-trial-number",
+    "data": {"key": "trial-demo", "number": "td-N3", "batch": "td-B1",
+             "time": 2000800, "queue_minutes": 10, "arm": "new", "probability": 0.8},
+    "expect": {"inserted": true, "arm": "new", "weight": 1.25}
+  },
+  {
+    "action": "record-gate",
+    "data": {"event": "g-td-late-c1", "number": "td-C1", "time": 2000040,
+             "reported_at": 2001500, "terminal": "gate-3"},
+    "expect": {"inserted": true, "number": "td-C1", "attributed_arrived_at": 2000040}
+  },
+  {
+    "action": "read-trial-number",
+    "data": {"key": "trial-demo", "number": "td-C1", "time": 2001600},
+    "expect": {"number": "td-C1", "entered": true, "arrived_at": 2000040, "expired": true}
+  },
+  {
+    "action": "evaluate-trial",
+    "data": {"key": "trial-demo", "time": 2001600, "evaluation": "td-eval-2"},
+    "expect": {"status": "ready", "decision": "hold", "revoked": true}
+  },
+  {
+    "action": "issue-trial-number",
+    "data": {"key": "trial-demo", "number": "td-N4", "batch": "td-B1",
+             "time": 2001700, "queue_minutes": 10},
+    "expect": {"inserted": true}
+  },
+  {
+    "action": "settle-trial-number",
+    "data": {"key": "trial-demo", "number": "td-N4", "time": 2001800,
+             "state": "verified"},
+    "expect": {"closed": true, "settle_state": "verified", "expired_at_settle": false}
+  },
+  {
+    "action": "read-trial-number",
+    "data": {"key": "trial-demo", "number": "td-N1", "visitor": "patron-b",
+             "time": 2002000},
+    "error": 404
+  },
+  {
+    "action": "trial-status",
+    "data": {"key": "trial-demo"},
+    "expect": {"key": "trial-demo"}
+  }
+]
